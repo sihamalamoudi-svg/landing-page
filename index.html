@@ -1,108 +1,887 @@
+```html
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>وكالة التسويق الذكي</title>
+
+<title>Siham Alamoudi | Digital Marketing & Growth</title>
+
+<meta name="description" content="Siham Alamoudi — Digital Marketing & Growth Specialist. Digital Strategy, Performance Marketing, AI and Creative Campaigns.">
 
 <style>
-body {
-  font-family: Arial;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #0b0b0f;
+  --card: #15151c;
+  --text: #f5f5f5;
+  --muted: #a1a1aa;
+  --accent: #c7ff3d;
+  --accent2: #8b5cf6;
+  --border: rgba(255,255,255,0.1);
+}
+
+* {
+  box-sizing: border-box;
   margin: 0;
-  background: #0f172a;
-  color: white;
+  padding: 0;
 }
 
-.hero {
-  text-align: center;
-  padding: 80px 20px;
+html {
+  scroll-behavior: smooth;
 }
 
-.hero h1 {
-  font-size: 42px;
-  margin-bottom: 20px;
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
 }
 
-.hero p {
-  font-size: 20px;
-  color: #cbd5e1;
-}
-
-.btn {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 14px 28px;
-  background: #22c55e;
-  color: black;
-  font-weight: bold;
-  border-radius: 8px;
+a {
+  color: inherit;
   text-decoration: none;
 }
 
-.section {
-  padding: 60px 20px;
-  text-align: center;
+/* NAV */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(14px);
+  background: rgba(11,11,15,0.65);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
 }
 
-.cards {
+.logo {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav-links {
   display: flex;
-  gap: 20px;
+  gap: 28px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 140px 7% 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: var(--accent2);
+  filter: blur(150px);
+  opacity: 0.16;
+  top: 15%;
+  right: -100px;
+}
+
+.hero-content {
+  max-width: 1000px;
+  position: relative;
+  z-index: 2;
+}
+
+.kicker {
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(60px, 11vw, 150px);
+  line-height: 0.9;
+  letter-spacing: -6px;
+  text-transform: uppercase;
+}
+
+.hero h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text);
+}
+
+.hero-subtitle {
+  margin-top: 35px;
+  font-size: clamp(20px, 3vw, 32px);
+  max-width: 800px;
+  line-height: 1.35;
+}
+
+.hero-description {
+  margin-top: 18px;
+  color: var(--muted);
+  max-width: 650px;
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 35px;
   flex-wrap: wrap;
+}
+
+.btn {
+  padding: 15px 25px;
+  border: 1px solid var(--accent);
+  border-radius: 50px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #080808;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+/* MARQUEE */
+
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-block;
+  animation: scroll 20s linear infinite;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.marquee span {
+  margin: 0 25px;
+  color: var(--accent);
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* SECTIONS */
+
+section {
+  padding: 110px 7%;
+}
+
+.section-label {
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(42px, 7vw, 85px);
+  line-height: 0.95;
+  letter-spacing: -3px;
+  max-width: 850px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 70px;
+}
+
+.about-text {
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.about-text strong {
+  color: var(--text);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.stat {
+  background: var(--card);
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.stat-number {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 45px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.stat p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* SERVICES */
+
+.services {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.service {
+  padding: 35px;
+  min-height: 220px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  transition: 0.4s;
+}
+
+.service:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+}
+
+.service-number {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.service h3 {
+  margin-top: 35px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 30px;
+}
+
+.service p {
+  color: var(--muted);
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+/* WORK */
+
+.work {
+  margin-top: 60px;
+  display: grid;
+  gap: 25px;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 360px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  overflow: hidden;
+  transition: 0.4s;
+}
+
+.project:hover {
+  transform: scale(1.01);
+}
+
+.project-visual {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(199,255,61,0.3), transparent 30%),
+    radial-gradient(circle at 70% 70%, rgba(139,92,246,0.4), transparent 35%),
+    #111116;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 55px;
+  font-weight: 700;
+}
+
+.project-content {
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
 }
 
-.card {
-  background: #1e293b;
-  padding: 25px;
-  border-radius: 12px;
-  width: 280px;
+.project-tag {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
-.footer {
+.project h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 38px;
+  margin-top: 15px;
+}
+
+.project p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+.project-link {
+  margin-top: 25px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* EXPERIENCE */
+
+.experience {
+  margin-top: 60px;
+  border-top: 1px solid var(--border);
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  padding: 35px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.experience-date {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.experience h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 27px;
+}
+
+.experience p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* CONTACT */
+
+.contact {
   text-align: center;
-  padding: 30px;
-  background: #020617;
-  color: #94a3b8;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact .section-title {
+  margin: auto;
+}
+
+.contact-text {
+  color: var(--muted);
+  max-width: 550px;
+  margin: 30px auto;
+  line-height: 1.7;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px 7%;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  .about-grid,
+  .services,
+  .project {
+    grid-template-columns: 1fr;
+  }
+
+  .project-visual {
+    min-height: 220px;
+  }
+
+  .experience-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 10px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="hero">
-  <h1>نضاعف مبيعاتك بالتسويق الذكي 🚀</h1>
-  <p>إدارة إعلانات — سوشيال ميديا — صناعة محتوى — براندنج</p>
-  <a href="https://wa.me/XXXXXXXXXX" class="btn">احجز استشارة مجانية</a>
-</div>
+<nav>
+  <div class="logo">SIHAM<span>.</span></div>
 
-<div class="section">
-  <h2>خدماتنا</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>إدارة الإعلانات</h3>
-      <p>حملات احترافية تحقق أعلى عائد على الاستثمار</p>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Expertise</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+  <div class="hero-content">
+
+    <div class="kicker">Digital Marketing • Growth • AI</div>
+
+    <h1>
+      SIHAM<br>
+      <span>ALAMOUDI</span>
+    </h1>
+
+    <div class="hero-subtitle">
+      I turn ideas into digital experiences, campaigns & measurable growth.
     </div>
 
-    <div class="card">
-      <h3>إدارة السوشيال ميديا</h3>
-      <p>بناء حضور قوي وجذب العملاء يوميًا</p>
+    <p class="hero-description">
+      Digital Marketing & Growth Specialist focused on strategy,
+      performance marketing, creative campaigns and the intersection
+      between marketing, technology and AI.
+    </p>
+
+    <div class="buttons">
+      <a href="#work" class="btn primary">Explore My Work ↓</a>
+      <a href="#contact" class="btn">Let's Connect</a>
     </div>
 
-    <div class="card">
-      <h3>تصميم المحتوى</h3>
-      <p>تصاميم وفيديوهات توقف السكروول</p>
-    </div>
+  </div>
+
+</header>
+
+
+<!-- MARQUEE -->
+
+<div class="marquee">
+  <div class="marquee-track">
+    DIGITAL MARKETING <span>✦</span>
+    PERFORMANCE MARKETING <span>✦</span>
+    AI <span>✦</span>
+    CONTENT <span>✦</span>
+    STRATEGY <span>✦</span>
+    GROWTH <span>✦</span>
+    DIGITAL MARKETING <span>✦</span>
+    PERFORMANCE MARKETING <span>✦</span>
+    AI <span>✦</span>
+    CONTENT <span>✦</span>
+    STRATEGY <span>✦</span>
+    GROWTH <span>✦</span>
   </div>
 </div>
 
-<div class="section">
-  <h2>لماذا نحن؟</h2>
-  <p>خبرة + نتائج حقيقية + متابعة مستمرة</p>
-</div>
 
-<div class="footer">
-  © 2026 جميع الحقوق محفوظة
-</div>
+<!-- ABOUT -->
+
+<section id="about">
+
+  <div class="section-label">01 / About</div>
+
+  <h2 class="section-title">
+    More than marketing.<br>
+    I build digital growth.
+  </h2>
+
+  <div class="about-grid">
+
+    <div class="about-text">
+      <p>
+        I'm <strong>Siham Alamoudi</strong>, a digital marketing
+        professional and entrepreneur with more than 5 years of
+        experience in building brands, campaigns and digital
+        experiences.
+      </p>
+
+      <br>
+
+      <p>
+        My work sits at the intersection of
+        <strong>strategy, creativity, technology and data</strong>.
+        I believe great marketing isn't just about getting attention —
+        it's about creating meaningful action and measurable results.
+      </p>
+    </div>
+
+    <div class="stats">
+
+      <div class="stat">
+        <div class="stat-number">5+</div>
+        <p>Years Experience</p>
+      </div>
+
+      <div class="stat">
+        <div class="stat-number">∞</div>
+        <p>Ideas → Projects</p>
+      </div>
+
+      <div class="stat">
+        <div class="stat-number">4+</div>
+        <p>Digital Channels</p>
+      </div>
+
+      <div class="stat">
+        <div class="stat-number">AI</div>
+        <p>Next Growth Layer</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section id="services">
+
+  <div class="section-label">02 / Expertise</div>
+
+  <h2 class="section-title">
+    What I bring<br>
+    to the table.
+  </h2>
+
+  <div class="services">
+
+    <div class="service">
+      <div class="service-number">01</div>
+      <h3>Digital Strategy</h3>
+      <p>
+        Turning business goals into clear digital strategies,
+        campaigns and customer journeys.
+      </p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">02</div>
+      <h3>Performance Marketing</h3>
+      <p>
+        Data-driven paid campaigns designed to improve acquisition,
+        conversion and growth.
+      </p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">03</div>
+      <h3>Content & Social</h3>
+      <p>
+        Creative content and social strategies that build attention,
+        community and brand presence.
+      </p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">04</div>
+      <h3>AI & Marketing</h3>
+      <p>
+        Exploring how AI can improve marketing workflows,
+        customer experiences, research and decision-making.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- WORK -->
+
+<section id="work">
+
+  <div class="section-label">03 / Selected Work</div>
+
+  <h2 class="section-title">
+    Work that speaks<br>
+    louder than a CV.
+  </h2>
+
+  <div class="work">
+
+    <div class="project">
+
+      <div class="project-visual">
+        CASE<br>01
+      </div>
+
+      <div class="project-content">
+
+        <div class="project-tag">
+          Digital Campaign • Performance
+        </div>
+
+        <h3>University Admissions Campaign</h3>
+
+        <p>
+          A multi-stage digital campaign designed to increase
+          awareness, engagement and student registrations through
+          creative content, social media and paid advertising.
+        </p>
+
+        <a href="#" class="project-link">
+          View Case Study →
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="project">
+
+      <div class="project-visual">
+        CASE<br>02
+      </div>
+
+      <div class="project-content">
+
+        <div class="project-tag">
+          Agency • Strategy
+        </div>
+
+        <h3>Infinity eMarketing</h3>
+
+        <p>
+          Building and managing a digital marketing agency,
+          developing strategies, managing clients and creating
+          integrated digital campaigns.
+        </p>
+
+        <a href="#" class="project-link">
+          Explore Project →
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="project">
+
+      <div class="project-visual">
+        CASE<br>03
+      </div>
+
+      <div class="project-content">
+
+        <div class="project-tag">
+          Creative • Digital
+        </div>
+
+        <h3>More Projects Coming</h3>
+
+        <p>
+          Selected campaigns, creative projects and digital
+          experiments will be added here.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+  <div class="section-label">04 / Experience</div>
+
+  <h2 class="section-title">
+    Building. Learning.<br>
+    Growing.
+  </h2>
+
+  <div class="experience">
+
+    <div class="experience-item">
+
+      <div class="experience-date">
+        2021 — Present
+      </div>
+
+      <div>
+        <h3>Founder & CEO — Infinity eMarketing</h3>
+        <p>
+          Digital strategy, social media, paid advertising,
+          content, branding and client management.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="experience-item">
+
+      <div class="experience-date">
+        Education
+      </div>
+
+      <div>
+        <h3>Master's in Digital Marketing</h3>
+        <p>
+          Creative Academy — Egypt
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="experience-item">
+
+      <div class="experience-date">
+        Education
+      </div>
+
+      <div>
+        <h3>B.Sc. Computer Science</h3>
+        <p>
+          Hadhramout University
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+  <div class="section-label">05 / Contact</div>
+
+  <h2 class="section-title">
+    Let's create<br>
+    something that matters.
+  </h2>
+
+  <p class="contact-text">
+    Whether you're looking for a digital marketing specialist,
+    a strategic partner, or simply want to connect —
+    I'd love to hear from you.
+  </p>
+
+  <div class="contact-links">
+
+    <a
+      href="mailto:sihamalamoudi@gmail.com"
+      class="btn primary">
+      Email Me
+    </a>
+
+    <a
+      href="https://www.linkedin.com/"
+      target="_blank"
+      class="btn">
+      LinkedIn
+    </a>
+
+    <a
+      href="https://github.com/sihamalamoudi-svg"
+      target="_blank"
+      class="btn">
+      GitHub
+    </a>
+
+  </div>
+
+</section>
+
+
+<footer>
+
+  <div>
+    © 2026 Siham Alamoudi
+  </div>
+
+  <div>
+    Digital Marketing × Technology × AI
+  </div>
+
+</footer>
 
 </body>
 </html>
+```
